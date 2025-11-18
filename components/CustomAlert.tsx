@@ -84,7 +84,7 @@ const styles = StyleSheet.create({
   },
   button: {
     padding: 10,
-    borderRadius: 5,
+    borderRadius: 20,
     minWidth: 80,
     alignItems: 'center',
   },

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, TextInput, Button, StyleSheet, Alert } from 'react-native';
+import { View, Text, TextInput, Button, StyleSheet, Alert, TouchableOpacity } from 'react-native';
 import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { createItem, updateItem, Item } from '../services/firestoreService';
@@ -19,7 +19,6 @@ const AddItemScreen: React.FC = () => {
   const route = useRoute<AddItemScreenRouteProp>();
   const { theme } = useTheme();
   const editingItem = route.params?.item;
-
   useEffect(() => {
     if (editingItem) {
       setName(editingItem.name);
@@ -100,8 +99,12 @@ const AddItemScreen: React.FC = () => {
         onChangeText={setNotes}
         multiline
       />
-      <Button title="Save" onPress={handleSave} color={theme.buttonColor} />
-      <Button title="Cancel" onPress={() => navigation.goBack()} color={theme.buttonColor} />
+      <TouchableOpacity style={[styles.button, { backgroundColor: theme.buttonColor }]} onPress={handleSave}>
+        <Text style={[styles.buttonText, { color: theme.buttonTextColor }]}>Save</Text>
+      </TouchableOpacity>
+      <TouchableOpacity style={[styles.button, { backgroundColor: theme.buttonColor }]} onPress={() => navigation.goBack()}>
+        <Text style={[styles.buttonText, { color: theme.buttonTextColor }]}>Cancel</Text>
+      </TouchableOpacity>
     </View>
   );
 };
@@ -123,6 +126,20 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     marginBottom: 10,
     paddingHorizontal: 10,
+    borderRadius: 10,
+  },
+  button: {
+    padding: 15,
+    borderRadius: 20,
+    marginBottom: 10,
+    alignItems: 'center',
+  },
+  buttonText: {
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  buttonContainer: {
+    marginBottom: 10,
   },
 });
 

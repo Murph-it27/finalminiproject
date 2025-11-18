@@ -2,32 +2,41 @@ import React, { createContext, useContext, useState, ReactNode } from 'react';
 
 export interface Theme {
   backgroundColor: string;
+  backgroundGradient?: readonly [string, string, string]; // for gradient backgrounds
   textColor: string;
   buttonColor: string;
   buttonTextColor: string;
   inputBackground: string;
   inputTextColor: string;
   highlightColor: string; // for expiring items
+  buttonBorderRadius: number;
+  accentColor: string; // for highlights and icons
 }
 
 const lightTheme: Theme = {
-  backgroundColor: '#ffffff',
+  backgroundColor: '#E8F5E8',
+  backgroundGradient: ['#E8F5E8', '#F1F8E9', '#E8F5E8'],
   textColor: '#000000',
-  buttonColor: '#007bff',
-  buttonTextColor: '#ffffff',
-  inputBackground: '#f8f9fa',
-  inputTextColor: '#000000',
-  highlightColor: '#ffcccc', // light red for expiring
+  buttonColor: '#00BCD4',
+  buttonTextColor: '#FFFFFF',
+  inputBackground: '#FFF8E1',
+  inputTextColor: '#000000ff',
+  highlightColor: '#FFE0B2',
+  buttonBorderRadius: 20,
+  accentColor: '#FF9800',
 };
 
 const darkTheme: Theme = {
-  backgroundColor: '#121212',
-  textColor: '#ffffff',
-  buttonColor: '#bb86fc',
-  buttonTextColor: '#000000',
-  inputBackground: '#1e1e1e',
-  inputTextColor: '#ffffff',
-  highlightColor: '#ff6b6b', // darker red for expiring
+  backgroundColor: '#1B1B1B',
+  backgroundGradient: ['#1B1B1B', '#263238', '#1B1B1B'],
+  textColor: '#E0E0E0',
+  buttonColor: '#2196F3',
+  buttonTextColor: '#FFFFFF',
+  inputBackground: '#424242',
+  inputTextColor: '#E0E0E0',
+  highlightColor: '#FFF59D',
+  buttonBorderRadius: 20,
+  accentColor: '#FFC107',
 };
 
 interface ThemeContextType {

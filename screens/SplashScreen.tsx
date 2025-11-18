@@ -53,8 +53,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   logo: {
-    width: 400,
-    height: 400,
+    width: 450,
+    height: 450,
     marginBottom: 20,
     resizeMode: 'contain',
   },

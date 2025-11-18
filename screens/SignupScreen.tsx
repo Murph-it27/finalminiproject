@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, Button, StyleSheet, Alert } from 'react-native';
+import { View, Text, TextInput, Button, StyleSheet, Alert, TouchableOpacity, ColorValue } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { signup } from '../services/authService';
@@ -37,9 +38,9 @@ const SignupScreen: React.FC = () => {
     }
   };
 
-  return (
-    <View style={[styles.container, { backgroundColor: theme.backgroundColor }]}>
-      <Text style={[styles.title, { color: theme.textColor }]}>Sign Up</Text>
+  const children = (
+    <>
+      <Text style={[styles.title, { color: theme.textColor }]}>Create a new account</Text>
       <TextInput
         style={[styles.input, { backgroundColor: theme.inputBackground, color: theme.inputTextColor }]}
         placeholder="Email"
@@ -55,8 +56,26 @@ const SignupScreen: React.FC = () => {
         onChangeText={setPassword}
         secureTextEntry
       />
-      <Button title="Sign Up" onPress={handleSignup} color={theme.buttonColor} />
-      <Button title="Back to Login" onPress={() => navigation.goBack()} color={theme.buttonColor} />
+      <TouchableOpacity style={[styles.button, { backgroundColor: theme.buttonColor }]} onPress={handleSignup}>
+        <Text style={[styles.buttonText, { color: theme.buttonTextColor }]}>Sign Up</Text>
+      </TouchableOpacity>
+    </>
+  );
+
+  if (theme.backgroundGradient) {
+    return (
+      <LinearGradient
+        colors={theme.backgroundGradient!}
+        style={styles.container}
+      >
+        {children}
+      </LinearGradient>
+    );
+  }
+
+  return (
+    <View style={[styles.container, { backgroundColor: theme.backgroundColor }]}>
+      {children}
     </View>
   );
 };
@@ -79,6 +98,20 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     marginBottom: 10,
     paddingHorizontal: 10,
+    borderRadius: 10,
+  },
+  button: {
+    padding: 15,
+    borderRadius: 20,
+    marginBottom: 10,
+    alignItems: 'center',
+  },
+  buttonText: {
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  buttonContainer: {
+    marginBottom: 10,
   },
 });
 

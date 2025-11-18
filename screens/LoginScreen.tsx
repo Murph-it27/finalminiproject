@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, Button, StyleSheet, Alert } from 'react-native';
+import { View, Text, TextInput, Button, StyleSheet, Alert, TouchableOpacity, ColorValue } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { login } from '../services/authService';
@@ -32,8 +33,8 @@ const LoginScreen: React.FC = () => {
     }
   };
 
-  return (
-    <View style={[styles.container, { backgroundColor: theme.backgroundColor }]}>
+  const children = (
+    <>
       <Text style={[styles.title, { color: theme.textColor }]}>Login</Text>
       <TextInput
         style={[styles.input, { backgroundColor: theme.inputBackground, color: theme.inputTextColor }]}
@@ -50,9 +51,33 @@ const LoginScreen: React.FC = () => {
         onChangeText={setPassword}
         secureTextEntry
       />
-      <Button title="Login" onPress={handleLogin} color={theme.buttonColor} />
-      <Button title="Sign Up" onPress={() => navigation.navigate('SignupScreen')} color={theme.buttonColor} />
-      <Button title="Forgot Password" onPress={() => navigation.navigate('ForgotPasswordScreen')} color={theme.buttonColor} />
+      <TouchableOpacity style={[styles.button, { backgroundColor: theme.buttonColor }]} onPress={handleLogin}>
+        <Text style={[styles.buttonText, { color: theme.buttonTextColor }]}>Login</Text>
+      </TouchableOpacity>
+      <TouchableOpacity style={[styles.button, { backgroundColor: theme.buttonColor }]} onPress={() => navigation.navigate('ForgotPasswordScreen')}>
+        <Text style={[styles.buttonText, { color: theme.buttonTextColor }]}>Forgot Password</Text>
+      </TouchableOpacity>
+      <Text style={[styles.linkText, { color: theme.textColor }]}>Don't have an account?</Text>
+      <TouchableOpacity style={[styles.button, { backgroundColor: theme.buttonColor }]} onPress={() => navigation.navigate('SignupScreen')}>
+        <Text style={[styles.buttonText, { color: theme.buttonTextColor }]}>Sign Up</Text>
+      </TouchableOpacity>
+    </>
+  );
+
+  if (theme.backgroundGradient) {
+    return (
+      <LinearGradient
+        colors={theme.backgroundGradient!}
+        style={styles.container}
+      >
+        {children}
+      </LinearGradient>
+    );
+  }
+
+  return (
+    <View style={[styles.container, { backgroundColor: theme.backgroundColor }]}>
+      {children}
     </View>
   );
 };
@@ -75,6 +100,25 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     marginBottom: 10,
     paddingHorizontal: 10,
+    borderRadius: 10,
+  },
+  button: {
+    padding: 15,
+    borderRadius: 20,
+    marginBottom: 10,
+    alignItems: 'center',
+  },
+  buttonText: {
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  buttonContainer: {
+    marginBottom: 10,
+  },
+  linkText: {
+    fontSize: 16,
+    textAlign: 'center',
+    marginBottom: 10,
   },
 });
 

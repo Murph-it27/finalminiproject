@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, Button, StyleSheet } from 'react-native';
+import { View, Text, Button, StyleSheet, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { CompositeNavigationProp } from '@react-navigation/native';
 import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
@@ -53,12 +53,12 @@ const ProfileScreen: React.FC = () => {
           Email: {user.email}
         </Text>
       )}
-      <Button
-        title={`Switch to ${isDarkMode ? 'Light' : 'Dark'} Mode`}
-        onPress={toggleTheme}
-        color={theme.buttonColor}
-      />
-      <Button title="Logout" onPress={handleLogout} color={theme.buttonColor} />
+      <TouchableOpacity style={[styles.button, { backgroundColor: theme.buttonColor }]} onPress={toggleTheme}>
+        <Text style={[styles.buttonText, { color: theme.buttonTextColor }]}>Switch to {isDarkMode ? 'Light' : 'Dark'} Mode</Text>
+      </TouchableOpacity>
+      <TouchableOpacity style={[styles.button, { backgroundColor: theme.buttonColor }]} onPress={handleLogout}>
+        <Text style={[styles.buttonText, { color: theme.buttonTextColor }]}>Logout</Text>
+      </TouchableOpacity>
     </View>
   );
 };
@@ -79,6 +79,19 @@ const styles = StyleSheet.create({
     fontSize: 18,
     marginBottom: 20,
     textAlign: 'center',
+  },
+  button: {
+    padding: 15,
+    borderRadius: 20,
+    marginBottom: 10,
+    alignItems: 'center',
+  },
+  buttonText: {
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  buttonContainer: {
+    marginBottom: 10,
   },
 });
 

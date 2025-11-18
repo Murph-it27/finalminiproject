@@ -163,14 +163,14 @@ const styles = StyleSheet.create({
   },
   item: {
     padding: 10,
-    borderRadius: 5,
+    borderRadius: 10,
   },
   itemText: {
     fontSize: 16,
   },
   deleteButton: {
     padding: 10,
-    borderRadius: 5,
+    borderRadius: 10,
     marginTop: 5,
   },
   deleteButtonText: {
@@ -183,7 +183,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     padding: 15,
-    borderRadius: 12,
+    borderRadius: 20,
     marginTop: 20,
     elevation: 3,
     shadowColor: '#000',

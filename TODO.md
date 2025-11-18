@@ -1,36 +1,34 @@
-# TODO List for Expo + TypeScript App with Navigation and Firebase
+# TODO: Update Color Palette to Trending Colors with Curved Button Edges
 
-## 1. Install Required Packages
-- [x] Install @react-navigation/native, @react-navigation/native-stack, react-native-screens, react-native-safe-area-context using expo install.
-- [x] Install expo-splash-screen.
+## Steps to Complete
 
-## 2. Rename Firebase Config
-- [x] Rename firebase/firebaseConfig.js to firebase/firebaseConfig.ts and update imports/exports for TypeScript.
+1. **Update ThemeContext.tsx**
+   - Add `buttonBorderRadius: number` to the Theme interface.
+   - Update lightTheme with trending colors and buttonBorderRadius: 20.
+   - Update darkTheme with trending colors and buttonBorderRadius: 20.
 
-## 3. Create Contexts Directory and ThemeContext
-- [x] Create contexts/ directory.
-- [x] Create contexts/ThemeContext.tsx with light/dark themes and toggle function.
+2. **Update Button Styles in Screens**
+   - Update HomeScreen.tsx: Change all TouchableOpacity borderRadius to use theme.buttonBorderRadius.
+   - Update CustomAlert.tsx: Change button borderRadius to use theme.buttonBorderRadius.
+   - Update LoginScreen.tsx: Change button borderRadius to use theme.buttonBorderRadius.
+   - Update SignupScreen.tsx: Change button borderRadius to use theme.buttonBorderRadius.
+   - Update ProfileScreen.tsx: Change button borderRadius to use theme.buttonBorderRadius.
+   - Update AddItemScreen.tsx: Change button borderRadius to use theme.buttonBorderRadius.
+   - Update ReportsScreen.tsx: Change button borderRadius to use theme.buttonBorderRadius.
+   - Update SplashScreen.tsx: Change button borderRadius to use theme.buttonBorderRadius.
 
-## 4. Create Services Directory and Files
-- [x] Create services/ directory.
-- [x] Create services/authService.ts with User interface and functions: login, signup, logout, resetPassword.
-- [x] Create services/firestoreService.ts with Item interface and CRUD functions: createItem, readItems (with onSnapshot), updateItem, deleteItem.
+3. **Verify Changes**
+   - Test the app to ensure colors and curved edges are applied correctly.
+   - Check both light and dark modes.
 
-## 5. Create Screens Directory
-- [x] Create screens/ directory.
-
-## 6. Create Screen Files
-- [x] Create screens/SplashScreen.tsx: Use Expo SplashScreen API, 2s delay, navigate to LoginScreen.
-- [x] Create screens/LoginScreen.tsx: Email/password inputs, Firebase login, validation, navigate to HomeScreen on success. Add Sign Up and Forgot Password buttons.
-- [x] Create screens/SignupScreen.tsx: Email/password inputs, Firebase signup, validation, navigate to LoginScreen on success.
-- [x] Create screens/ForgotPasswordScreen.tsx: Email input, Firebase sendPasswordResetEmail, show message, navigate to LoginScreen.
-- [x] Create screens/HomeScreen.tsx: Real-time Firestore items, group by category, highlight expiring items, buttons for Add Item, Edit, Reports, Profile.
-- [x] Create screens/AddItemScreen.tsx: Form for name, category, quantity, expiryDate, notes, validation, use create/update, navigate back.
-- [x] Create screens/ReportsScreen.tsx: Summaries for total items, expiring soon, groceries count, cleaning count.
-- [x] Create screens/ProfileScreen.tsx: Logout button, dark/light mode toggle.
-
-## 7. Update App.tsx
-- [x] Replace content with NavigationContainer wrapped in ThemeProvider, Stack Navigator with all screens, initialRouteName 'SplashScreen'.
-
-## 8. Test the App
-- Run expo start and verify full flow: Splash -> Login -> Home (with features) -> other screens.
+## Progress Tracking
+- [x] Step 1: Update ThemeContext.tsx
+- [x] Step 2a: Update HomeScreen.tsx
+- [x] Step 2b: Update CustomAlert.tsx
+- [x] Step 2c: Update LoginScreen.tsx
+- [x] Step 2d: Update SignupScreen.tsx
+- [x] Step 2e: Update ProfileScreen.tsx
+- [x] Step 2f: Update AddItemScreen.tsx
+- [x] Step 2g: Update ReportsScreen.tsx
+- [x] Step 2h: Update SplashScreen.tsx
+- [x] Step 3: Verify Changes
